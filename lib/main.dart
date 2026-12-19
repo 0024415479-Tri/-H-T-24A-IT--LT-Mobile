@@ -25,13 +25,48 @@ class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   static const String avatarUrl = 'https://picsum.photos/200';
-  static const String fullName = 'Nguyễn Văn A';
-  static const String roleTitle = 'Lập trình viên Flutter';
+  static const String fullName = 'Phạm Ngọc Trí';
+  static const String roleTitle = 'Sinh viên ngành Công nghệ thông tin';
+  static const String schoolName = 'Đại học Đồng Tháp';
+  static const String studyLevel = 'Đại học – Năm 3';
+  static const String majorName = 'Công nghệ thông tin';
 
   void _showSnackBar(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Widget _buildInfoRow({
+    required IconData icon,
+    required String label,
+    required String value,
+    required Color iconColor,
+  }) {
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: iconColor),
+        const SizedBox(width: 10),
+        Text(
+          '$label: ',
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w500,
+            color: Colors.grey.shade600,
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1A1F36),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -117,52 +152,50 @@ class ProfilePage extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     roleTitle,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: colorScheme.primary,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.location_on_outlined,
-                        size: 18,
-                        color: Colors.grey.shade600,
-                      ),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          'Hà Nội',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey.shade700,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                  const SizedBox(height: 18),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF6F8FC),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      children: [
+                        _buildInfoRow(
+                          icon: Icons.school_outlined,
+                          label: 'Trường',
+                          value: schoolName,
+                          iconColor: colorScheme.primary,
                         ),
-                      ),
-                      const SizedBox(width: 20),
-                      Icon(
-                        Icons.work_outline,
-                        size: 18,
-                        color: Colors.grey.shade600,
-                      ),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          'Flutter Dev',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey.shade700,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                        const SizedBox(height: 10),
+                        _buildInfoRow(
+                          icon: Icons.menu_book_outlined,
+                          label: 'Bậc học',
+                          value: studyLevel,
+                          iconColor: colorScheme.primary,
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 10),
+                        _buildInfoRow(
+                          icon: Icons.computer_outlined,
+                          label: 'Ngành',
+                          value: majorName,
+                          iconColor: colorScheme.primary,
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   TextField(
                     decoration: InputDecoration(
                       hintText: 'Nhập lời nhắn...',

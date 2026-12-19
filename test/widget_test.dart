@@ -10,10 +10,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hồ sơ cá nhân'), findsOneWidget);
-    expect(find.text('Nguyễn Văn A'), findsOneWidget);
-    expect(find.text('Lập trình viên Flutter'), findsOneWidget);
-    expect(find.text('Hà Nội'), findsOneWidget);
-    expect(find.text('Flutter Dev'), findsOneWidget);
+    expect(find.text('Phạm Ngọc Trí'), findsOneWidget);
+    expect(find.text('Sinh viên ngành Công nghệ thông tin'), findsOneWidget);
+    expect(find.text('Đại học Đồng Tháp'), findsOneWidget);
+    expect(find.text('Đại học – Năm 3'), findsOneWidget);
+    expect(find.text('Công nghệ thông tin'), findsOneWidget);
     expect(find.byType(Image), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     expect(find.byType(ElevatedButton), findsOneWidget);

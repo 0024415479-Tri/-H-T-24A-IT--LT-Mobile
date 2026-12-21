@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "139639158624",
+    "firebase_url": "https://th06-firebase-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "th06-firebase",
+    "storage_bucket": "th06-firebase.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139639158624:android:56d82d74cb151821db9005",
+        "android_client_info": {
+          "package_name": "com.example.th06_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCAqNWHMN_ckUkf6FRO5uofctgJVTk6jz8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

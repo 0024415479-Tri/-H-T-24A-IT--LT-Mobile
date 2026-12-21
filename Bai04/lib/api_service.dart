@@ -26,18 +26,20 @@ Future<String?> getRandomFact() async {
 }
 
 Future<String?> registerAPI(String email, String password) {
-  return _post('https://reqres.in/api/register', email, password);
+  final url = Uri.parse('https://reqres.in/api/register');
+  return _post(url, email, password);
 }
 
 Future<String?> loginAPI(String email, String password) {
-  return _post('https://reqres.in/api/login', email, password);
+  final url = Uri.parse('https://reqres.in/api/login');
+  return _post(url, email, password);
 }
 
-Future<String?> _post(String url, String email, String password) async {
+Future<String?> _post(Uri url, String email, String password) async {
   try {
     final response = await http
         .post(
-          Uri.parse(url),
+          url,
           headers: {
             'Content-Type': 'application/json',
             'x-api-key': 'reqres-free-v1',
